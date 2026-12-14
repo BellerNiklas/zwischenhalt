@@ -7,7 +7,7 @@ if(keyText){
     if(!/^[a-zA-Z0-9_-]{43}$/.test(keyText))throw Error();
     const raw=Uint8Array.from(atob(keyText.replace(/-/g,"+").replace(/_/g,"/")), c=>c.charCodeAt(0));
     const key=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
-    const response=await fetch("./brief.bin");
+    const response=await fetch("./brief.bin",{cache:"no-cache"});
     if(!response.ok)throw Error();
     const encrypted=new Uint8Array(await response.arrayBuffer());
     const bytes=await crypto.subtle.decrypt({name:"AES-GCM",iv:encrypted.slice(0,12)},key,encrypted.slice(12));
